@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { blogAPI } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { BookOpen, PenLine, Upload, Trash2 } from 'lucide-react';
+import { BookOpen, PenLine, Upload, Trash2, Bot } from 'lucide-react';
 
 export default function BlogPage() {
     const { user } = useAuth();
@@ -114,7 +114,7 @@ export default function BlogPage() {
                         <div key={post.id} className="blog-card">
                             {post.cover_image && (
                                 <img
-                                    src={post.cover_image.startsWith('http') ? post.cover_image : `${import.meta.env.VITE_MEDIA_URL || 'http://localhost:8000'}${post.cover_image}`}
+                                    src={post.cover_image.startsWith('http') ? post.cover_image : `${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:8000'}${post.cover_image.startsWith('/') ? '' : '/'}${post.cover_image}`}
                                     alt={post.title}
                                     className="blog-cover-image"
                                 />
@@ -129,7 +129,7 @@ export default function BlogPage() {
                                 </h2>
                                 <div className="blog-meta">
                                     <span className="blog-author">By {post.author_name}</span>
-                                    {post.is_bot && <span className="bot-badge" title="AI Bot">🤖</span>}
+                                    {post.is_bot && <span className="bot-badge" title="AI Bot"><Bot size={16} /></span>}
                                     <span className={`author-role role-${post.author_role}`}>{post.author_role}</span>
                                     <span className="blog-date">{formatDate(post.created_at)}</span>
                                 </div>

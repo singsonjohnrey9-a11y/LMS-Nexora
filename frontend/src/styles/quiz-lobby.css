@@ -8,7 +8,7 @@
 
 .subject-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
 }
 
@@ -137,4 +137,3 @@
   padding: 0.2rem 0;
   font-size: 0.9rem;
 }
-

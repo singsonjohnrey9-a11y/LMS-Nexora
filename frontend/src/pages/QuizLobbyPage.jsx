@@ -1,7 +1,18 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { quizAPI } from '../api/client';
-import { Swords, ShieldAlert, Clock, Ban, Eye, Shuffle } from 'lucide-react';
+import { Swords, ShieldAlert, Clock, Ban, Eye, Shuffle, Code, Database, Globe, Server, FileCode, BookOpen } from 'lucide-react';
+
+const getSubjectIcon = (name) => {
+    const n = name.toLowerCase();
+    if (n.includes('python')) return <FileCode size={36} color="#3b82f6" />;
+    if (n.includes('javascript') || n.includes('js')) return <FileCode size={36} color="#eab308" />;
+    if (n.includes('data structure')) return <Database size={36} color="#10b981" />;
+    if (n.includes('web')) return <Globe size={36} color="#6366f1" />;
+    if (n.includes('database')) return <Server size={36} color="#8b5cf6" />;
+    if (n.includes('code') || n.includes('programming')) return <Code size={36} color="#3b82f6" />;
+    return <BookOpen size={36} color="#64748b" />;
+};
 
 export default function QuizLobbyPage() {
     const navigate = useNavigate();
@@ -62,7 +73,7 @@ export default function QuizLobbyPage() {
                             className={`subject-card ${selectedSubject?.id === subject.id ? 'selected' : ''}`}
                             onClick={() => setSelectedSubject(subject)}
                         >
-                            <div className="subject-icon">{subject.icon}</div>
+                            <div className="subject-icon">{getSubjectIcon(subject.name)}</div>
                             <div className="subject-name">{subject.name}</div>
                             <div className="subject-count">{subject.question_count} questions</div>
                         </div>
